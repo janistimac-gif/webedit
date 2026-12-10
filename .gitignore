@@ -1,0 +1,22 @@
+# Odvisnosti
+node_modules/
+
+# Lokalne nastavitve AI (vsebujejo API ključe – nikoli ne commitaj)
+.webedit-ai.json
+.webedit-ai.json.bak
+.env
+.env.*
+
+# Varnostne kopije, ki jih ustvari urejevalnik
+*.bak
+
+# Sistemske in uredniške datoteke
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dnevniki in začasne datoteke
+*.log
+npm-debug.log*

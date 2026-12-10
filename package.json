@@ -1,0 +1,31 @@
+{
+  "name": "webedit",
+  "version": "0.0.0.1",
+  "private": true,
+  "description": "Lokalen vizualni urejevalnik spletnih strani (HTML) z urejevalnikom kode in predogledom v živo.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janistimac-gif/webedit.git"
+  },
+  "homepage": "https://github.com/janistimac-gif/webedit#readme",
+  "bugs": {
+    "url": "https://github.com/janistimac-gif/webedit/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "html",
+    "editor",
+    "visual-editor",
+    "local-first",
+    "zero-dependencies",
+    "ollama"
+  ],
+  "scripts": {
+    "start": "node server.js --open",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

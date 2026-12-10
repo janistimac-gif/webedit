@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kavarna Vetr — kava ob prepihu</title>
+  <style>
+    :root {
+      --paper: #f4efe4;
+      --ink: #1e2a24;
+      --muted: #62695f;
+      --green: #2f6b4f;
+      --green-dark: #23513c;
+      --line: #d9d2c3;
+      --card: #fbf8f1;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-family: system-ui, sans-serif;
+    }
+    nav { display: flex; align-items: center; gap: 26px; font-size: 14px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper) !important;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: end;
+      padding: 54px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
+    .hero p { max-width: 42ch; color: var(--muted); font-size: 1.08rem; margin: 22px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .button:hover { background: var(--green-dark); }
+    .button.plain {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .hours {
+      background: var(--green);
+      color: #f4efe4;
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+    .hours h3 { font-size: 27px; margin-bottom: 18px; }
+    .hours dl { margin: 0; display: grid; gap: 9px; font-size: 14px; }
+    .hours .row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid rgba(244, 239, 228, 0.25); }
+    .hours .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hours dt { opacity: 0.75; }
+    .hours dd { margin: 0; }
+
+    .section { padding: 66px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 { font-size: 24px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .price { font-family: Georgia, serif; font-size: 20px; color: var(--green); }
+
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
+      padding: 66px 0;
+      border-top: 1px solid var(--line);
+    }
+    .story h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .story p { margin: 0 0 16px; color: var(--muted); }
+    .stamp {
+      display: inline-grid;
+      place-items: center;
+      width: 118px; height: 118px;
+      border-radius: 50%;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 11px;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(-8deg);
+      margin-top: 10px;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 30px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .story { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .cards { grid-template-columns: minmax(0, 1fr); }
+      nav a:not(.nav-cta) { display: none; }
+      .hours { max-width: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <span class="logo-mark">V</span>
+        Kavarna Vetr
+      </a>
+      <nav>
+        <a href="#ponudba">Ponudba</a>
+        <a href="#prostor">Prostor</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="nav-cta" href="#kontakt">Rezerviraj mizo</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Kava z vetrom v laseh.</h1>
+        <p>Majhna kavarna ob starem pristanu. Pražena zrna, domači kolači in terasa, kjer se vedno najde še en stol.</p>
+        <div class="hero-actions">
+          <a class="button" href="#ponudba">Poglej ponudbo</a>
+          <a class="button plain" href="#kontakt">Kako do nas</a>
+        </div>
+      </div>
+      <aside class="hours">
+        <h3>Odprto</h3>
+        <dl>
+          <div class="row"><dt>Ponedeljek–petek</dt><dd>7.00–18.00</dd></div>
+          <div class="row"><dt>Sobota</dt><dd>8.00–19.00</dd></div>
+          <div class="row"><dt>Nedelja</dt><dd>9.00–15.00</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="ponudba">
+      <div class="section-head">
+        <h2>Kar diši iz kuhinje</h2>
+        <p>Ponudba se menja z letnim časom.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Filter kava</h3>
+          <p>Enolončnica, ki diši po kakavu in pomaranči. Zrnje iz Etiopije, praženo vsak torek.</p>
+          <span class="price">2,80 €</span>
+        </article>
+        <article class="card">
+          <h3>Karamelna rezina</h3>
+          <p>Brioche z orehi in soljenim karamelom. Pekli smo jo danes zjutraj.</p>
+          <span class="price">3,40 €</span>
+        </article>
+        <article class="card">
+          <h3>Jutranji krožnik</h3>
+          <p>Kruh iz kvasa, mehko jajce, avokado in pečen paradižnik.</p>
+          <span class="price">6,50 €</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="prostor">
+      <div>
+        <h2>Prostor za dolgo kavo.</h2>
+        <p>Dvanajst miz, velika okna in stena knjig, ki jih lahko listaš, dokler se kava ne ohladi.</p>
+        <p>Psi so dobrodošli na terasi, otroci pa pri otroški mizi ob oknu.</p>
+        <span class="stamp">veter<br>vedno<br>prinese<br>nekoga</span>
+      </div>
+      <div>
+        <p>Vetr je nastal iz navade, da se po službi usedemo na rob pristana in gledamo ladje. Prvi dan smo skuhali dva lončka kave, drugi dan dvajset.</p>
+        <p>Danes strežemo kavo, ki jo pražimo sami, in kolače, ki jih pečemo, ko se mize izpraznijo. Vabljeni, da se usedete in ostanete.</p>
+      </div>
+    </section>
+
+    <footer id="kontakt">
+      <span>Kavarna Vetr · Pristaniška 4, Koper</span>
+      <span>vsak dan od 7.00 · 05 000 00 00</span>
+      <span>© 2026 Kavarna Vetr</span>
+    </footer>
+  </div>
+</body>
+</html>
