@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Varnostna težava
+    url: https://github.com/janistimac-gif/webedit/blob/main/SECURITY.md
+    about: Ranljivost prijavi zasebno, ne kot javni issue.
+  - name: Podpora projektu
+    url: https://www.paypal.com/donate/?business=janistimac%40hotmail.com&currency_code=EUR&item_name=Webedit
+    about: Webedit je brezplačen; podpora je prostovoljna.

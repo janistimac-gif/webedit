@@ -1,0 +1,56 @@
+name: Predlog funkcije
+description: Predlagaj izboljšavo ali novo funkcijo.
+title: "[Predlog]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hvala za predlog! Opiši, kaj pogrešaš in zakaj bi ti koristilo.
+
+  - type: textarea
+    id: tezava
+    attributes:
+      label: Katero težavo rešuje predlog?
+      description: Kaj pri trenutnem delu z Webeditom ni mogoče ali je nerodno?
+      placeholder: Ko urejam več strani hkrati, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: resitev
+    attributes:
+      label: Predlagana rešitev
+      description: Kako naj bi funkcija delovala?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternative (neobvezno)
+      description: Si pomagal kako drugače ali poznaš podobno rešitev drugje?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: podrocje
+    attributes:
+      label: Področje
+      options:
+        - Vizualno urejanje
+        - Urejevalnik kode
+        - Predogled
+        - AI pomočnik
+        - Jezik vmesnika
+        - Datoteke in shranjevanje
+        - Drugo
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preverjeno
+    attributes:
+      label: Preverjeno
+      options:
+        - label: Preveril sem, da podoben predlog še ne obstaja.
+          required: true

@@ -1,0 +1,78 @@
+name: Prijava napake
+description: Nekaj ne deluje, kot bi moralo.
+title: "[Napaka]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hvala za prijavo! Preden odpreš novo, preveri, ali podobna težava že obstaja.
+
+  - type: textarea
+    id: opis
+    attributes:
+      label: Opis težave
+      description: Kaj se je zgodilo in kaj si pričakoval?
+      placeholder: Ko kliknem element v predogledu, ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: koraki
+    attributes:
+      label: Koraki za ponovitev
+      description: Čim natančnejši koraki, da težavo lahko ponovimo.
+      placeholder: |
+        1. Odprem stran ...
+        2. Kliknem ...
+        3. Vidim ...
+    validations:
+      required: true
+
+  - type: input
+    id: verzija
+    attributes:
+      label: Verzija Webedita
+      description: Vidiš jo ob zagonu strežnika, v `package.json` ali na `/api/info`.
+      placeholder: "0.0.0.1"
+    validations:
+      required: true
+
+  - type: input
+    id: sistem
+    attributes:
+      label: Operacijski sistem in brskalnik
+      placeholder: "Windows 11, Chrome 131"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: jezik
+    attributes:
+      label: Jezik vmesnika
+      options:
+        - Slovenščina
+        - Hrvaščina
+        - Angleščina
+        - Nemščina
+        - Ni pomembno
+    validations:
+      required: false
+
+  - type: textarea
+    id: konzola
+    attributes:
+      label: Napake v konzoli (neobvezno)
+      description: "Odpri Developer Tools → Console in prilepi morebitne napake."
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: preverjeno
+    attributes:
+      label: Preverjeno
+      options:
+        - label: Uporabljam najnovejšo različico (0.0.0.1 ali novejšo).
+          required: true
+        - label: Preveril sem, da podobna prijava še ne obstaja.
+          required: true

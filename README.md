@@ -6,6 +6,11 @@ Lokalen vizualni urejevalnik spletnih strani. Odpreš HTML datoteko, klikneš el
 
 *A local, zero-dependency visual HTML editor with live preview and an optional AI assistant.*
 
+[![Release](https://img.shields.io/github/v/release/janistimac-gif/webedit?label=release)](https://github.com/janistimac-gif/webedit/releases)
+[![Preveri kodo](https://github.com/janistimac-gif/webedit/actions/workflows/check.yml/badge.svg)](https://github.com/janistimac-gif/webedit/actions/workflows/check.yml)
+[![Licenca: MIT](https://img.shields.io/badge/licenca-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-3c873a.svg)](https://nodejs.org/)
+
 ![Webedit – vizualno urejanje z inšpektorjem in predogledom](docs/screenshot.png)
 
 ## Zahteve
@@ -124,6 +129,7 @@ docs/screenshot.png    posnetek vmesnika za README
 start.bat              zagon na Windows z dvojnim klikom
 package.json           metapodatki projekta in ukazi npm
 .github/workflows/     samodejno preverjanje sintakse ob pushu
+.github/ISSUE_TEMPLATE/ obrazci za prijavo napake in predlog funkcije
 .github/FUNDING.yml    povezava za podporo projektu (PayPal)
 CHANGELOG.md           zgodovina različic
 SECURITY.md            navodila za prijavo varnostnih težav
